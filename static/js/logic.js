@@ -9,23 +9,32 @@ document.addEventListener('DOMContentLoaded', function() {
     // 保存原始placeholder
     const originalPlaceholder = searchInput.getAttribute('placeholder') || '输入汉字/单词，回车查询';
 
-    const query = sessionStorage.getItem('query');
+    const query = (sessionStorage.getItem('query') || '').trim();
     if (query) {
         lookup(query);
-        sessionStorage.removeItem('query');
     } else {
-        // 默认显示空状态
-        displayEmptyState();
+        // 没有查询词时返回首页
+        window.location.href = '/';
+        return;
     }
 
     // 向后端API发送请求进行查询的函数
     async function lookup(query) {
+        const normalizedQuery = (query || '').trim();
+        if (!normalizedQuery) {
+            window.location.href = '/';
+            return;
+        }
+
+        // 保存查询词，支持刷新后恢复结果
+        sessionStorage.setItem('query', normalizedQuery);
+
         // 显示加载状态
         showLoadingState();
 
         try {
             // 向后端发送GET请求
-            fetch(`/lookup/${query}`, {
+            fetch(`/lookup/${encodeURIComponent(normalizedQuery)}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -49,10 +58,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     displayWordResult(data);
                 } else if (data.error) {
                     // 返回错误信息
-                    displayNoResult(query, data.error);
+                    displayNoResult(normalizedQuery, data.error);
                 } else {
                     // 未知数据格式
-                    displayNoResult(query, '返回数据格式不正确');
+                    displayNoResult(normalizedQuery, '返回数据格式不正确');
                 }
 
                 if (typeof window.animateSearchResults === 'function') {
@@ -61,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
             })
         } catch (error) {
             console.error('搜索请求失败:', error);
-            displayNoResult(query, `请求失败: ${error.message}`);
+            displayNoResult(normalizedQuery, `请求失败: ${error.message}`);
         }
 
         // 搜索完成后清空搜索框，恢复placeholder，并失焦
