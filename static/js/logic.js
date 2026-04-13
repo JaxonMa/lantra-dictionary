@@ -54,6 +54,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     // 未知数据格式
                     displayNoResult(query, '返回数据格式不正确');
                 }
+
+                if (typeof window.animateSearchResults === 'function') {
+                    window.animateSearchResults();
+                }
             })
         } catch (error) {
             console.error('搜索请求失败:', error);

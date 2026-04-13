@@ -10,17 +10,21 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
 }
 
 /* 顶部区域容器 - 包含搜索栏和示字框区域 */
 .top-section {
-    background-color: #12507b;
+    background: linear-gradient(180deg, #f5f3f2 0%, #eef4f9 65%, #e9f1f7 100%);
     transition: opacity 0.8s ease, transform 0.8s ease;
+    position: relative;
+    z-index: 2;
 }
 
 /* 顶部搜索区域 */
 .header {
-    padding: 20px 0;
+    padding: 24px 0 14px;
 }
 
 .header-content {
@@ -30,16 +34,27 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
 }
 
 .logo {
-    color: white;
-    font-size: 1.4rem;
-    font-weight: 300;
-    margin-bottom: 15px;
+    color: #12507b;
+    font-size: 1.9rem;
+    font-weight: 650;
+    margin-bottom: 4px;
     text-decoration: none;
     display: inline-block;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.sub-title {
+    color: #12507b;
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    opacity: 0.72;
+    margin-bottom: 14px;
 }
 
 .search-container {
@@ -50,23 +65,23 @@ body {
 
 /* 搜索框样式 */
 .search-box {
-    width: 40%;
-    padding: 18px 25px;
-    font-size: 1.1rem;
+    width: 34%;
+    padding: 12px 18px;
+    font-size: 0.96rem;
     border: 2px solid #12507b;
     border-radius: 25px;
     outline: none;
     background-color: white;
     color: #333;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(18, 80, 123, 0.1);
     text-align: center;
 }
 
 .search-box:hover {
-    width: 60%;
-    border-radius: 30px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    width: 44%;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px rgba(18, 80, 123, 0.15);
 }
 
 .search-box:focus {
@@ -106,7 +121,7 @@ body {
 }
 
 .pinyin-box {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.94);
     color: #12507b;
     padding: 8px 20px;
     border-radius: 8px;
@@ -120,7 +135,7 @@ body {
 
 /* 单字额外信息框 */
 .character-info-box {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.94);
     color: #12507b;
     padding: 8px 20px;
     border-radius: 8px;
@@ -149,7 +164,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 20px rgba(18, 80, 123, 0.14);
 }
 
 .character {
@@ -176,7 +191,7 @@ body {
     background-color: white;
     border-radius: 12px;
     padding: 30px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 24px rgba(18, 80, 123, 0.08);
     margin-bottom: 20px;
 }
 
@@ -296,21 +311,63 @@ body {
     border-bottom: 15px solid white;
 }
 
+/* 首页同款装饰元素 */
+.decoration {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(18, 80, 123, 0.08) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+    animation: decorationFloat 8s ease-in-out infinite;
+}
+
+.decoration:nth-child(1) {
+    top: 4%;
+    left: -70px;
+}
+
+.decoration:nth-child(2) {
+    top: 10%;
+    right: -70px;
+    animation-delay: 1.6s;
+}
+
+@keyframes decorationFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
+    .header {
+        padding-top: 18px;
+    }
+
     .search-box {
-        width: 70%;
-        padding: 16px 20px;
-        border-radius: 20px;
+        width: 64%;
+        padding: 11px 16px;
+        border-radius: 18px;
     }
     
     .search-box:hover {
-        width: 85%;
-        border-radius: 25px;
+        width: 78%;
+        border-radius: 20px;
     }
     
     .logo {
-        font-size: 1.2rem;
+        font-size: 1.6rem;
+    }
+
+    .sub-title {
+        font-size: 0.78rem;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
     }
     
     .character-square {
@@ -351,23 +408,37 @@ body {
         bottom: 20px;
         right: 20px;
     }
+
+    .decoration {
+        width: 230px;
+        height: 230px;
+    }
 }
 
 @media (max-width: 480px) {
+    .header {
+        padding-top: 16px;
+    }
+
     .search-box {
-        width: 85%;
-        padding: 14px 18px;
-        border-radius: 18px;
+        width: 78%;
+        padding: 10px 14px;
+        border-radius: 16px;
     }
     
     .search-box:hover {
-        width: 90%;
-        border-radius: 22px;
+        width: 86%;
+        border-radius: 18px;
     }
     
     .logo {
-        font-size: 1.1rem;
-        margin-bottom: 12px;
+        font-size: 1.4rem;
+    }
+
+    .sub-title {
+        font-size: 0.72rem;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
     }
     
     .character-container {
@@ -410,5 +481,10 @@ body {
         border-left: 8px solid transparent;
         border-right: 8px solid transparent;
         border-bottom: 12px solid white;
+    }
+
+    .decoration {
+        width: 180px;
+        height: 180px;
     }
 }
