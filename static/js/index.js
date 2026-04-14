@@ -1,7 +1,16 @@
 // 搜索框交互功能
 document.addEventListener('DOMContentLoaded', function() {
     const searchBox = document.querySelector('.search-box');
+    const searchButton = document.querySelector('.search-button');
     const originalPlaceholder = searchBox.getAttribute('placeholder');
+
+    function performSearch() {
+        const query = searchBox.value.trim();
+        if (query) {
+            sessionStorage.setItem('query', query);
+            window.location.href = '/search-results';
+        }
+    }
 
     // 监听焦点事件
     searchBox.addEventListener('focus', function() {
@@ -21,13 +30,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // 按下回车跳转并将输入的字词存储到sessionStorage
     searchBox.addEventListener('keydown', function(event) {
         if (event.key === 'Enter') {
-            const query = this.value.trim()
-            if (query) {
-                sessionStorage.setItem('query', query);
-                window.location.href = '/search-results';
-            }
+            performSearch();
         }
-    })
+    });
+
+    if (searchButton) {
+        searchButton.addEventListener('click', function() {
+            performSearch();
+        });
+    }
 
     // 添加页面加载时的动画效果
     setTimeout(() => {

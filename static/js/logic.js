@@ -3,6 +3,7 @@
 // 初始化页面
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
     const characterContainer = document.getElementById('characterContainer');
     const definitionContainer = document.getElementById('definitionContainer');
 
@@ -78,17 +79,27 @@ document.addEventListener('DOMContentLoaded', function() {
         searchInput.blur();
     }
 
+    async function handleSearchSubmit() {
+        const query = searchInput.value.trim();
+        if (query) {
+            await lookup(query);
+        } else {
+            alert('请输入要查询的汉字或词语');
+        }
+    }
+
     // 搜索框事件监听
     searchInput.addEventListener('keydown', async function(event) {
         if (event.key === 'Enter') {
-            const query = searchInput.value.trim();
-            if (query) {
-                await lookup(query);
-            } else {
-                alert('请输入要查询的汉字或词语');
-            }
+            await handleSearchSubmit();
         }
     });
+
+    if (searchButton) {
+        searchButton.addEventListener('click', async function() {
+            await handleSearchSubmit();
+        });
+    }
 
     // 清空搜索框并恢复placeholder
     function clearSearchInput() {

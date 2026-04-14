@@ -43,9 +43,16 @@ body {
     transition: all 0.3s ease;
 }
 
-.search-box {
+.search-input-wrapper {
     width: 40%;
-    padding: 18px 25px;
+    position: relative;
+    display: block;
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.search-box {
+    width: 100%;
+    padding: 18px 56px 18px 25px;
     font-size: 1.1rem;
     border: 2px solid #12507b;
     border-radius: 25px;
@@ -57,8 +64,11 @@ body {
     text-align: center;
 }
 
-.search-box:hover {
+.search-input-wrapper:hover {
     width: 60%;
+}
+
+.search-box:hover {
     border-radius: 30px;
     box-shadow: 0 6px 20px rgba(18, 80, 123, 0.15);
 }
@@ -75,6 +85,42 @@ body {
     transition: opacity 0.3s ease;
 }
 
+.search-button {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: #12507b;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.82;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.search-button svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.search-button:hover {
+    opacity: 1;
+}
+
+.search-button:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .main-title {
@@ -86,14 +132,20 @@ body {
         letter-spacing: 2px;
     }
 
-    .search-box {
+    .search-input-wrapper {
         width: 70%;
+    }
+
+    .search-box {
         padding: 16px 20px;
         border-radius: 20px;
     }
 
-    .search-box:hover {
+    .search-input-wrapper:hover {
         width: 85%;
+    }
+
+    .search-box:hover {
         border-radius: 25px;
     }
 
@@ -112,14 +164,20 @@ body {
         letter-spacing: 1px;
     }
 
-    .search-box {
+    .search-input-wrapper {
         width: 85%;
+    }
+
+    .search-box {
         padding: 14px 18px;
         border-radius: 18px;
     }
 
-    .search-box:hover {
+    .search-input-wrapper:hover {
         width: 90%;
+    }
+
+    .search-box:hover {
         border-radius: 22px;
     }
 
