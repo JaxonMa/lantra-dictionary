@@ -68,7 +68,7 @@ body {
     width: 60%;
 }
 
-.search-box:hover {
+.search-input-wrapper:hover .search-box {
     border-radius: 30px;
     box-shadow: 0 6px 20px rgba(18, 80, 123, 0.15);
 }
@@ -100,7 +100,7 @@ body {
     align-items: center;
     justify-content: center;
     opacity: 0.82;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.2s ease;
 }
 
 .search-button svg {
@@ -118,7 +118,7 @@ body {
 }
 
 .search-button:active {
-    transform: translateY(-50%) scale(0.95);
+    opacity: 0.7;
 }
 
 /* 响应式设计 */
@@ -145,7 +145,7 @@ body {
         width: 85%;
     }
 
-    .search-box:hover {
+    .search-input-wrapper:hover .search-box {
         border-radius: 25px;
     }
 
@@ -177,7 +177,7 @@ body {
         width: 90%;
     }
 
-    .search-box:hover {
+    .search-input-wrapper:hover .search-box {
         border-radius: 22px;
     }
 
