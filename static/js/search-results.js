@@ -1,4 +1,4 @@
-// logic.js - 蓝雀词典搜索结果页面业务逻辑
+// search-results.js - 蓝雀词典搜索结果页面业务逻辑
 
 // 初始化页面
 document.addEventListener('DOMContentLoaded', function() {
