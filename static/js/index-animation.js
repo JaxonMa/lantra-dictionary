@@ -12,12 +12,12 @@ function initPageAnimation() {
     });
 
     if (headerContainer) {
-        headerContainer.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        headerContainer.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         headerContainer.style.transform = 'translateY(-20px)';
     }
 
     if (searchContainer) {
-        searchContainer.style.transition = 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s';
+        searchContainer.style.transition = 'opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s';
     }
 
     setTimeout(() => {
