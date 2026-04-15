@@ -69,10 +69,6 @@ body {
     width: 60%;
 }
 
-.search-input-wrapper:hover .search-box {
-    box-shadow: 0 6px 20px rgba(18, 80, 123, 0.15);
-}
-
 .search-box:focus {
     border-color: #12507b;
     box-shadow: 0 0 0 3px rgba(18, 80, 123, 0.2);
