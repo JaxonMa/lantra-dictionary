@@ -60,6 +60,7 @@ def insert_data_to_mongodb(char_data: dict, word_data: dict, uri: str, lang: str
                     word_collection.create_index('word')
                     print("Created index on 'word' field for word collection.")
 
+
 def main():
     uri = 'mongodb://localhost:27017'  # Replace with your MongoDB URI
     char_data, word_data = load_zh_data()
