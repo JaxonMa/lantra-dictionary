@@ -76,11 +76,12 @@ body {
     padding: 12px 46px 12px 18px;
     font-size: 0.96rem;
     border: 2px solid #12507b;
-    border-radius: 25px;
+    border-radius: 100px;
     outline: none;
     background-color: white;
     color: #333;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: border-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     box-shadow: 0 4px 12px rgba(18, 80, 123, 0.1);
     text-align: center;
 }
@@ -401,7 +402,7 @@ body {
 
     .search-box {
         padding: 11px 16px;
-        border-radius: 18px;
+        border-radius: 100px;
     }
     
     .search-input-wrapper:hover,
@@ -475,7 +476,7 @@ body {
 
     .search-box {
         padding: 10px 14px;
-        border-radius: 16px;
+        border-radius: 100px;
     }
     
     .search-input-wrapper:hover,

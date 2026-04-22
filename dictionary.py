@@ -12,11 +12,12 @@ Date: 2026-1-30
 from pymongo import MongoClient
 
 
-def lookup(query: str, uri: str) -> dict[str, str]:
+def lookup(query: str, uri: str, client: MongoClient) -> dict[str, str]:
     """查询字典（词典）
     Args:
         uri (str): MongoDB URI:
         query (str): 要查询的字词
+        client (MongoClient): MongoDB 客户端
     Returns:
         dict[str, str]: 查询结果
     """
@@ -26,33 +27,32 @@ def lookup(query: str, uri: str) -> dict[str, str]:
         case 'zh':
             if len(query) == 1:
                 # 查询单个汉字
-                with MongoClient(uri) as client:
-                    db = client['dictionary_chinese']
-                    char_collection = db['char']
-                    result = char_collection.find_one({'char': query})
-                    if result:
-                        result.pop('_id', None)  # 删除 MongoDB 自动生成的 _id 字段
-                        return result
+                db = client['dictionary_chinese']
+                char_collection = db['char']
+                result = char_collection.find_one({'char': query})
+                if result:
+                    result.pop('_id', None)  # 删除 MongoDB 自动生成的 _id 字段
+                    return result
             else:
                 # 查询汉字词语
-                with MongoClient(uri) as client:
-                    db = client['dictionary_chinese']
-                    word_collection = db['word']
-                    result = word_collection.find_one({'word': query})
-                    if result:
-                        result.pop('_id', None)  # 删除 MongoDB 自动生成的 _id 字段
-                        return result
+                db = client['dictionary_chinese']
+                word_collection = db['word']
+                result = word_collection.find_one({'word': query})
+                if result:
+                    result.pop('_id', None)  # 删除 MongoDB 自动生成的 _id 字段
+                    return result
 
     raise ValueError(f"未找到查询结果: {query}")
 
 
 if __name__ == '__main__':
     uri = 'mongodb://localhost:27017'
-    char_query = lookup('蛇', uri)
-    print(char_query)
+    with MongoClient(uri) as client:
+        char_query = lookup('蛇', uri, client)
+        print(char_query)
 
-    polyphonic_char_query = lookup('行', uri)
-    print(polyphonic_char_query)
+        polyphonic_char_query = lookup('行', uri, client)
+        print(polyphonic_char_query)
 
-    word_query = lookup('蟒蛇', uri)
-    print(word_query)
+        word_query = lookup('蟒蛇', uri, client)
+        print(word_query)
