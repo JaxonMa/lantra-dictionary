@@ -47,17 +47,18 @@ def insert_data_to_mongodb(char_data: dict, word_data: dict, uri: str, lang: str
                 if char_docs:
                     char_collection.insert_many(char_docs)
                     print(f"Inserted {len(char_docs)} character documents into MongoDB.")
-
+                    # Create index on 'char' field
+                    char_collection.create_index('char')
+                    print("Created index on 'char' field for char collection.")
+                
                 # Insert word data
                 word_docs = list(word_data.values())
                 if word_docs:
                     word_collection.insert_many(word_docs)
                     print(f"Inserted {len(word_docs)} word documents into MongoDB.")
-    
-
-
-def main():
-    uri = 'mongodb://localhost:27017'  # Replace with your MongoDB URI
+                    # Create index on 'word' field
+                    word_collection.create_index('word')
+                    print("Created index on 'word' field for word collection.")
     char_data, word_data = load_zh_data()
     insert_data_to_mongodb(char_data, word_data, lang='zh', uri=uri)        
 
