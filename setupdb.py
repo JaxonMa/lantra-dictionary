@@ -8,6 +8,17 @@ This script connects to a MongoDB server, creates a database and collection.
 
 from pymongo import MongoClient
 import ijson
+from dotenv import load_dotenv
+import os
+
+load_dotenv()  # Load environment variables from .env file
+
+# MongoDB configuration from environment variables
+MONGODB_URI = os.getenv('MONGODB_URI', 'mongodb://localhost:27017')
+MONGODB_ADMIN_URI = os.getenv('MONGODB_ADMIN_URI', 'mongodb://localhost:27017')
+MONGODB_USER = os.getenv('MONGODB_USER', 'dict_user')
+MONGODB_PASSWORD = os.getenv('MONGODB_PASSWORD', '')
+MONGODB_DATABASE = os.getenv('MONGODB_DATABASE', 'dictionary_chinese')
 
 PROCESSED_DICTIONARY_PATH = {
     'zh': {
@@ -15,6 +26,16 @@ PROCESSED_DICTIONARY_PATH = {
         'word': 'processed/chinese/word.json'
     }
 }
+
+
+def create_user(uri: str, username: str, password: str):
+    with MongoClient(uri) as client:
+        admin_db = client['admin']
+        try:
+            admin_db.command("createUser", username, pwd=password, roles=[{"role": "readWrite", "db": MONGODB_DATABASE}])
+            print(f"User '{username}' created successfully.")
+        except Exception as e:
+            print(f"Error creating user: {e}")
 
 
 def load_zh_data() -> tuple[dict, dict]:
@@ -38,7 +59,7 @@ def insert_data_to_mongodb(char_data: dict, word_data: dict, uri: str, lang: str
             print("Inserting Chinese dictionary data into MongoDB...")
 
             with MongoClient(uri) as client:
-                db = client['dictionary_chinese']
+                db = client[MONGODB_DATABASE]
                 char_collection = db['char']
                 word_collection = db['word']
 
@@ -62,8 +83,14 @@ def insert_data_to_mongodb(char_data: dict, word_data: dict, uri: str, lang: str
 
 
 def main():
-    uri = 'mongodb://localhost:27017'  # Replace with your MongoDB URI
+    # Build URI with credentials
+    if MONGODB_USER and MONGODB_PASSWORD:
+        uri = f"mongodb://{MONGODB_USER}:{MONGODB_PASSWORD}@localhost:27017/{MONGODB_DATABASE}?authSource=admin"
+    else:
+        uri = MONGODB_URI
+    
     char_data, word_data = load_zh_data()
+    create_user(MONGODB_ADMIN_URI, MONGODB_USER, MONGODB_PASSWORD)
     insert_data_to_mongodb(char_data, word_data, lang='zh', uri=uri)        
 
 

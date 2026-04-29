@@ -10,17 +10,29 @@ Date: 2026-1-30
 """
 
 from pymongo import MongoClient
+from dotenv import load_dotenv
+import os
+
+load_dotenv()  # Load environment variables from .env file
 
 
-def lookup(query: str, uri: str, client: MongoClient) -> dict[str, str]:
+def get_mongodb_uri() -> str:
+    """Get MongoDB URI from environment variables"""
+    return os.getenv('MONGODB_URI', 'mongodb://localhost:27017')
+
+
+def lookup(query: str, uri: str = None, client: MongoClient = None) -> dict[str, str]:
     """查询字典（词典）
     Args:
-        uri (str): MongoDB URI:
+        uri (str): MongoDB URI (optional, will use env if not provided)
         query (str): 要查询的字词
         client (MongoClient): MongoDB 客户端
     Returns:
         dict[str, str]: 查询结果
     """
+    if uri is None:
+        uri = get_mongodb_uri()
+    
     language = 'zh'  # 目前仅支持中文查询，后续可根据需要添加其他语言的支持
 
     match language:
@@ -46,7 +58,7 @@ def lookup(query: str, uri: str, client: MongoClient) -> dict[str, str]:
 
 
 if __name__ == '__main__':
-    uri = 'mongodb://localhost:27017'
+    uri = get_mongodb_uri()
     with MongoClient(uri) as client:
         char_query = lookup('蛇', uri, client)
         print(char_query)
