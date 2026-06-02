@@ -2,6 +2,7 @@
 .idea
 .venv
 .DS_Store
+.env
 dictionary/chinese/*.json
 processed/chinese/*.json
 __pycache__

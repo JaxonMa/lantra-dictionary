@@ -3,11 +3,15 @@
 
 from flask import Flask, render_template, jsonify
 from pymongo import MongoClient
+from dotenv import load_dotenv
+import os
 
 import dictionary
 
+load_dotenv()  # Load environment variables from .env file
+
 app = Flask(__name__)
-URI = 'mongodb://localhost:27017'  # Replace with your MongoDB URI
+URI = os.getenv('MONGODB_URI', 'mongodb://localhost:27017')
 client = MongoClient(URI)  # Create client once
 
 
