@@ -29,7 +29,7 @@ def search_results():
 def lookup(query):
     # 调用dictionary模块的lookup函数进行查询
     try:
-        query_res = dictionary.lookup(query, URI, client)
+        query_res = dictionary.lookup(query, client, URI)
         return jsonify(query_res)
     except ValueError as e:
         err_msg = {'error': str(e)}

@@ -21,7 +21,7 @@ def get_mongodb_uri() -> str:
     return os.getenv('MONGODB_URI', 'mongodb://localhost:27017')
 
 
-def lookup(query: str, uri: str = None, client: MongoClient = None) -> dict[str, str]:
+def lookup(query: str, client: MongoClient, uri: str | None = None) -> dict[str, str]:
     """查询字典（词典）
     Args:
         uri (str): MongoDB URI (optional, will use env if not provided)
@@ -60,11 +60,11 @@ def lookup(query: str, uri: str = None, client: MongoClient = None) -> dict[str,
 if __name__ == '__main__':
     uri = get_mongodb_uri()
     with MongoClient(uri) as client:
-        char_query = lookup('蛇', uri, client)
+        char_query = lookup('蛇', client, uri)
         print(char_query)
 
-        polyphonic_char_query = lookup('行', uri, client)
+        polyphonic_char_query = lookup('行', client, uri)
         print(polyphonic_char_query)
 
-        word_query = lookup('蟒蛇', uri, client)
+        word_query = lookup('蟒蛇', client, uri)
         print(word_query)
