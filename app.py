@@ -19,7 +19,7 @@ def search_results():
     return render_template('search-results.html')
 
 
-@app.route('/lookup/<query>', methods=['GET'])
+@app.route('/lookup/<path:query>', methods=['GET'])
 def lookup(query):
     # 调用dictionary模块的lookup函数进行查询
     try:
