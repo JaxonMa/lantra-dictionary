@@ -9,6 +9,7 @@ Author: Jaxon Ma
 Date: 2026-1-30
 """
 
+import os
 import json
 import time
 
@@ -121,6 +122,7 @@ def process_word_data(word_data):
 
 def process():
     """处理原始数据，生成适合查询的格式"""
+    os.makedirs('processed/chinese', exist_ok=True)
     char_base_data, char_detail_data, related_data, word_data = load_data()
     
     print("Processing Chinese characters...")

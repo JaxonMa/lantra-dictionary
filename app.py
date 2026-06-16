@@ -2,11 +2,17 @@
 # -*- coding: utf-8 -*-
 
 from flask import Flask, render_template, jsonify
+from pymongo import MongoClient
+from dotenv import load_dotenv
+import os
 
 import dictionary
 
+load_dotenv()  # Load environment variables from .env file
+
 app = Flask(__name__)
-URI = 'mongodb://localhost:27017'  # Replace with your MongoDB URI
+URI = os.getenv('MONGODB_URI', 'mongodb://localhost:27017')
+client = MongoClient(URI)  # Create client once
 
 
 @app.route('/')
@@ -23,7 +29,7 @@ def search_results():
 def lookup(query):
     # 调用dictionary模块的lookup函数进行查询
     try:
-        query_res = dictionary.lookup(query, URI)
+        query_res = dictionary.lookup(query, client, URI)
         return jsonify(query_res)
     except ValueError as e:
         err_msg = {'error': str(e)}
