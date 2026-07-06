@@ -14,7 +14,6 @@ import json
 import time
 
 import ijson
-import dictionary
 
 DICTIONARY_PATH = {
     'zh': {
