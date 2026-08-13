@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // 主题引导脚本：在渲染前根据本地存储或系统偏好设置主题，防止闪烁
+        // Bootstrap the theme before render: read the stored choice or follow the system preference.
         (function () {
             var stored = null;
             try { stored = localStorage.getItem('lantra-theme'); } catch (e) {}
@@ -12,21 +12,23 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
+    <link rel="stylesheet" href="../static/css/theme.css">
     <link rel="stylesheet" href="../static/css/search-results.css">
+    <script src="../static/js/ui.js"></script>
     <script src="../static/js/theme.js"></script>
     <script src="../static/js/search-results-animation.js"></script>
     <script src="../static/js/search-results.js"></script>
     <title>蓝雀词典 - 搜索结果</title>
 </head>
 <body>
-    <!-- 装饰性背景光斑（为玻璃效果提供折射源） -->
+    <!-- Decorative background orbs (the refraction source behind the glass) -->
     <div class="bg" aria-hidden="true">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
     </div>
 
-    <!-- 吸顶玻璃头部区域 - Logo 与搜索栏同处一行 -->
+    <!-- Sticky glass header with the logo and search bar in one row -->
     <header class="header">
         <div class="header-content">
             <div class="brand">
@@ -43,7 +45,7 @@
                         </svg>
                     </button>
                 </label>
-                <!-- 主题切换按钮（位于搜索框右侧，避免与其它控件重叠） -->
+                <!-- Theme toggle button (next to the search box to avoid overlapping controls) -->
                 <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
                     <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -64,21 +66,21 @@
         </div>
     </header>
 
-    <!-- 示字框区域 -->
+    <!-- Character display section -->
     <section class="character-display-section" id="topSection">
         <div class="character-container" id="characterContainer">
-            <!-- 示字框将通过JavaScript动态生成 -->
+            <!-- Character display is built dynamically by JavaScript -->
         </div>
     </section>
 
-    <!-- 释义卡片区域 -->
+    <!-- Definition cards section -->
     <section class="definition-section">
         <div class="definition-container" id="definitionContainer">
-            <!-- 释义内容将通过JavaScript动态生成 -->
+            <!-- Definition content is built dynamically by JavaScript -->
         </div>
     </section>
 
-    <!-- 返回顶部按钮 -->
+    <!-- Back-to-top button -->
     <div class="back-to-top" id="backToTop">
         <div class="arrow-up"></div>
     </div>

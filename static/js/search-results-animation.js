@@ -1,8 +1,7 @@
-// search-results-animation.js - 蓝雀词典搜索结果页面动画效果
+// search-results-animation.js - Search results page animation effects
 
-// 页面加载动画
+// Staggered entrance animation for the page sections on load.
 function initPageAnimation() {
-    // 设置顶部区域的初始动画状态（与首页一致）
     const topSection = document.getElementById('topSection');
     if (topSection) {
         topSection.style.opacity = '0';
@@ -10,14 +9,14 @@ function initPageAnimation() {
         topSection.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
     }
 
-    // 标题和副标题分段入场
+    // Fade in the logo, subtitle and search bar one after another.
     const logo = document.querySelector('.logo');
     const subTitle = document.querySelector('.sub-title');
     const searchContainer = document.querySelector('.header .search-container');
-    [logo, subTitle, searchContainer].forEach((el) => {
-        if (!el) return;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
+    [logo, subTitle, searchContainer].forEach((element) => {
+        if (!element) return;
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
     });
 
     if (logo) {
@@ -29,103 +28,53 @@ function initPageAnimation() {
     if (searchContainer) {
         searchContainer.style.transition = 'opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s';
     }
-    
-    // 设置释义区域的初始动画状态
+
     const definitionSection = document.querySelector('.definition-section');
     if (definitionSection) {
         definitionSection.style.opacity = '0';
         definitionSection.style.transform = 'translateY(20px)';
         definitionSection.style.transition = 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s';
     }
-    
-    // 触发页面加载动画
+
+    // Kick off the transitions on the next frame.
     setTimeout(() => {
-        if (topSection) {
-            topSection.style.opacity = '1';
-            topSection.style.transform = 'translateY(0)';
-        }
-
-        if (logo) {
-            logo.style.opacity = '1';
-            logo.style.transform = 'translateY(0)';
-        }
-
-        if (subTitle) {
-            subTitle.style.opacity = '1';
-            subTitle.style.transform = 'translateY(0)';
-        }
-
-        if (searchContainer) {
-            searchContainer.style.opacity = '1';
-            searchContainer.style.transform = 'translateY(0)';
-        }
-        
-        if (definitionSection) {
-            definitionSection.style.opacity = '1';
-            definitionSection.style.transform = 'translateY(0)';
-        }
+        [topSection, logo, subTitle, searchContainer, definitionSection].forEach((element) => {
+            if (!element) return;
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        });
     }, 100);
 }
 
-// 初始化搜索框动画
-function initSearchBoxAnimation() {
-    const searchInput = document.getElementById('searchInput');
-    if (!searchInput) return;
-    
-    // 搜索框获得焦点时清空placeholder
-    searchInput.addEventListener('focus', function() {
-        this.style.transform = 'translateY(-2px)';
-        this.setAttribute('data-placeholder', this.getAttribute('placeholder'));
-        this.setAttribute('placeholder', '');
-    });
-    
-    // 搜索框失去焦点时恢复placeholder
-    searchInput.addEventListener('blur', function() {
-        this.style.transform = 'translateY(0)';
-        if (this.value === '') {
-            this.setAttribute('placeholder', this.getAttribute('data-placeholder') || '输入汉字/单词，回车查询');
-        }
-    });
-}
-
-// 返回顶部按钮动画
+// Toggle the back-to-top button based on the scroll position.
 function initBackToTopAnimation() {
     const backToTopBtn = document.getElementById('backToTop');
     if (!backToTopBtn) return;
-    
-    // 监听滚动事件，控制返回顶部按钮的显示/隐藏
-    window.addEventListener('scroll', function() {
-        if (window.pageYOffset > 300) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
-        }
+
+    window.addEventListener('scroll', () => {
+        backToTopBtn.classList.toggle('show', window.scrollY > 300);
     });
-    
-    // 返回顶部功能
-    backToTopBtn.addEventListener('click', function() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 
-// 搜索结果显示动画
+// Fade an element in with an optional stagger delay.
 function showResultWithAnimation(element, delay = 0) {
     if (!element) return;
-    
+
     element.style.opacity = '0';
     element.style.transform = 'translateY(20px)';
     element.style.transition = `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`;
-    
+
     requestAnimationFrame(() => {
         element.style.opacity = '1';
         element.style.transform = 'translateY(0)';
     });
 }
 
-// 每次查询后重新触发结果区动画
+// Re-run the result area animation after every new search.
 function animateSearchResults() {
     const characterItems = document.querySelectorAll('#characterContainer .character-box');
     const definitionCards = document.querySelectorAll('.definition-card');
@@ -139,12 +88,11 @@ function animateSearchResults() {
     });
 }
 
-// 暴露给业务逻辑，便于每次新搜索后调用
+// Exposed so the business logic can trigger it after each new search.
 window.animateSearchResults = animateSearchResults;
 
-// 页面加载时初始化所有动画
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
     initPageAnimation();
-    initSearchBoxAnimation();
+    initSearchBoxAnimation(document.getElementById('searchInput'));
     initBackToTopAnimation();
 });

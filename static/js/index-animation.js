@@ -1,14 +1,14 @@
-// index-animation.js - 蓝雀词典首页动画效果
+// index-animation.js - Home page animation effects
 
-// 页面加载动画
+// Entrance animation for the title and search bar on load.
 function initPageAnimation() {
     const headerContainer = document.querySelector('.header-container');
     const searchContainer = document.querySelector('.search-container');
 
-    [headerContainer, searchContainer].forEach((el) => {
-        if (!el) return;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
+    [headerContainer, searchContainer].forEach((element) => {
+        if (!element) return;
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
     });
 
     if (headerContainer) {
@@ -21,38 +21,15 @@ function initPageAnimation() {
     }
 
     setTimeout(() => {
-        if (headerContainer) {
-            headerContainer.style.opacity = '1';
-            headerContainer.style.transform = 'translateY(0)';
-        }
-
-        if (searchContainer) {
-            searchContainer.style.opacity = '1';
-            searchContainer.style.transform = 'translateY(0)';
-        }
+        [headerContainer, searchContainer].forEach((element) => {
+            if (!element) return;
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        });
     }, 100);
 }
 
-// 初始化搜索框动画（与搜索结果页一致）
-function initSearchBoxAnimation() {
-    const searchInput = document.getElementById('searchInput');
-    if (!searchInput) return;
-
-    searchInput.addEventListener('focus', function() {
-        this.style.transform = 'translateY(-2px)';
-        this.setAttribute('data-placeholder', this.getAttribute('placeholder'));
-        this.setAttribute('placeholder', '');
-    });
-
-    searchInput.addEventListener('blur', function() {
-        this.style.transform = 'translateY(0)';
-        if (this.value === '') {
-            this.setAttribute('placeholder', this.getAttribute('data-placeholder') || '输入汉字/词语，回车查询');
-        }
-    });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
     initPageAnimation();
-    initSearchBoxAnimation();
+    initSearchBoxAnimation(document.getElementById('searchInput'));
 });
