@@ -28,5 +28,6 @@ Flask + MongoDB Chinese dictionary app (Python 3.12, `pip install -r requirement
 ## Conventions
 
 - Code comments, docstrings, and user-facing strings are in Chinese — keep that style.
+- Commit messages must be written in English with conventional-commit prefixes (e.g. `docs:`, `feat:`, `fix:`, `chore:`) — this matches the existing history.
 - Workflow (from git history): feature work on `develop`, merged into `main` via PRs.
 - API shape: char docs have `char`, `pinyin`, `radicals`, `pronunciations`, `related_char`; word docs have `word`, `pinyin`, `explanation`.
