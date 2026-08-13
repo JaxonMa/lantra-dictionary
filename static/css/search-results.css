@@ -123,12 +123,12 @@ body {
 [data-theme="dark"] .icon-sun { display: block; }
 [data-theme="dark"] .icon-moon { display: none; }
 
-/* 吸顶玻璃头部 */
+/* 吸顶玻璃头部（单行：品牌在左，搜索框在右） */
 .header {
     position: sticky;
     top: 0;
     z-index: 20;
-    padding: 22px 0 16px;
+    padding: 10px 0;
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
@@ -142,16 +142,24 @@ body {
     margin: 0 auto;
     padding: 0 20px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    text-align: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
 }
 
 .logo {
     color: var(--blue-deep);
-    font-size: 1.9rem;
+    font-size: 1.5rem;
     font-weight: 650;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     text-decoration: none;
     display: inline-block;
     letter-spacing: 2px;
@@ -161,25 +169,24 @@ body {
 
 .sub-title {
     color: var(--blue-deep);
-    font-size: 0.82rem;
+    font-size: 0.72rem;
     font-weight: 300;
     letter-spacing: 2px;
     opacity: 0.72;
-    margin-bottom: 14px;
     transition: color 0.3s ease;
 }
 
 .search-container {
-    width: 100%;
+    flex: 1;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
 }
 
 .search-input-wrapper {
-    width: 34%;
+    width: 320px;
+    max-width: 100%;
     position: relative;
     display: block;
-    transition: width 0.5s var(--ease);
 }
 
 .search-box {
@@ -197,11 +204,6 @@ body {
     text-align: center;
     transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
                 background-color 0.3s ease, transform 0.25s var(--ease);
-}
-
-.search-input-wrapper:hover,
-.search-input-wrapper:focus-within {
-    width: 44%;
 }
 
 .search-box:hover {
@@ -505,16 +507,16 @@ body {
 /* 响应式设计 */
 @media (max-width: 768px) {
     .header {
-        padding: 18px 0 14px;
+        padding: 8px 0;
+    }
+
+    .header-content {
+        gap: 16px;
     }
 
     .search-input-wrapper {
-        width: 64%;
-    }
-
-    .search-input-wrapper:hover,
-    .search-input-wrapper:focus-within {
-        width: 78%;
+        flex: 1;
+        width: auto;
     }
 
     .search-box {
@@ -523,13 +525,12 @@ body {
     }
 
     .logo {
-        font-size: 1.6rem;
+        font-size: 1.3rem;
     }
 
     .sub-title {
-        font-size: 0.78rem;
+        font-size: 0.66rem;
         letter-spacing: 1.5px;
-        margin-bottom: 12px;
     }
 
     .character-square {
@@ -578,31 +579,24 @@ body {
 
 @media (max-width: 480px) {
     .header {
-        padding: 14px 0 12px;
+        padding: 8px 0 6px;
     }
 
-    .search-input-wrapper {
-        width: 78%;
-    }
-
-    .search-input-wrapper:hover,
-    .search-input-wrapper:focus-within {
-        width: 86%;
+    .header-content {
+        gap: 12px;
     }
 
     .search-box {
-        padding: 10px 14px;
+        padding: 9px 14px;
         border-radius: 100px;
     }
 
     .logo {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
     }
 
     .sub-title {
-        font-size: 0.72rem;
-        letter-spacing: 1px;
-        margin-bottom: 10px;
+        display: none;
     }
 
     .character-container {
