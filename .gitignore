@@ -65,6 +65,10 @@ db.sqlite3-journal
 instance/
 .webassets-cache
 
+# 词典原始数据与处理产物（由 mapull/chinese-dictionary 下载生成，不入库）
+dictionary/chinese/*.json
+processed/
+
 # Scrapy stuff:
 .scrapy
 
