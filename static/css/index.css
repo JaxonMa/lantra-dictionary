@@ -2,46 +2,46 @@
 
 :root {
     color-scheme: light;
-    --blue-deep: #14508c;
-    --blue-mid: #2e74b5;
-    --blue-light: #a5c7ee;
-    --blue-pale: #d6e6f8;
-    --text: #1c2b3a;
-    --text-soft: #5a6b80;
-    --bg-base: #eef4fb;
+    --blue-deep: #12507b;
+    --blue-mid: #1e5f9e;
+    --blue-light: #d0e2f0;
+    --blue-pale: #e8f0f7;
+    --text: #2f3e4e;
+    --text-soft: #6b7a8d;
+    --bg-base: #f5f3f2;
     --bg-grad:
-        radial-gradient(1100px 560px at 12% -8%, rgba(120, 170, 235, 0.28), transparent 60%),
-        radial-gradient(950px 520px at 108% 108%, rgba(120, 170, 235, 0.22), transparent 60%);
-    --orb-color: rgba(31, 90, 160, 0.16);
-    --glass-bg: rgba(255, 255, 255, 0.55);
-    --glass-bg-strong: rgba(255, 255, 255, 0.72);
-    --glass-border: rgba(255, 255, 255, 0.65);
-    --glass-highlight: rgba(255, 255, 255, 0.85);
-    --glass-shadow: rgba(31, 90, 160, 0.16);
-    --glass-blur: blur(18px) saturate(160%);
-    --focus-ring: rgba(46, 116, 181, 0.22);
+        radial-gradient(900px 480px at 15% -10%, rgba(18, 80, 123, 0.07), transparent 60%),
+        radial-gradient(800px 440px at 110% 110%, rgba(18, 80, 123, 0.06), transparent 60%);
+    --orb-color: rgba(18, 80, 123, 0.05);
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-strong: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(18, 80, 123, 0.16);
+    --glass-highlight: rgba(255, 255, 255, 0.9);
+    --glass-shadow: rgba(18, 80, 123, 0.12);
+    --glass-blur: blur(16px) saturate(150%);
+    --focus-ring: rgba(30, 95, 158, 0.25);
     --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 [data-theme="dark"] {
     color-scheme: dark;
-    --blue-deep: #7fb3f5;
-    --blue-mid: #5b93d8;
-    --blue-light: #3d5d8c;
-    --blue-pale: #1d3354;
-    --text: #dbe7f6;
-    --text-soft: #8fa3bd;
-    --bg-base: #0d1a2e;
+    --blue-deep: #aecbf5;
+    --blue-mid: #7ba6df;
+    --blue-light: #2c4a73;
+    --blue-pale: #1b3350;
+    --text: #eef4fc;
+    --text-soft: #aebfd8;
+    --bg-base: #0f1b2e;
     --bg-grad:
-        radial-gradient(1100px 560px at 12% -8%, rgba(30, 75, 150, 0.30), transparent 60%),
-        radial-gradient(950px 520px at 108% 108%, rgba(30, 75, 150, 0.26), transparent 60%);
-    --orb-color: rgba(45, 100, 220, 0.20);
-    --glass-bg: rgba(16, 30, 52, 0.62);
-    --glass-bg-strong: rgba(18, 34, 58, 0.78);
-    --glass-border: rgba(255, 255, 255, 0.10);
-    --glass-highlight: rgba(255, 255, 255, 0.06);
-    --glass-shadow: rgba(0, 0, 0, 0.35);
-    --focus-ring: rgba(94, 150, 230, 0.30);
+        radial-gradient(900px 480px at 15% -10%, rgba(30, 75, 150, 0.22), transparent 60%),
+        radial-gradient(800px 440px at 110% 110%, rgba(30, 75, 150, 0.18), transparent 60%);
+    --orb-color: rgba(45, 100, 220, 0.12);
+    --glass-bg: rgba(15, 27, 46, 0.78);
+    --glass-bg-strong: rgba(15, 27, 46, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.45);
+    --focus-ring: rgba(123, 166, 223, 0.35);
 }
 
 * {
@@ -75,17 +75,11 @@ body {
     border-radius: 50%;
     background: var(--orb-color);
     filter: blur(60px);
-    will-change: transform;
 }
 
-.orb-1 { width: 480px; height: 480px; top: -130px; left: -110px; animation: orbDrift 24s ease-in-out infinite; }
-.orb-2 { width: 400px; height: 400px; bottom: -150px; right: -90px; animation: orbDrift 28s ease-in-out 3s infinite reverse; }
-.orb-3 { width: 320px; height: 320px; top: 42%; left: 58%; animation: orbDrift 32s ease-in-out 6s infinite; }
-
-@keyframes orbDrift {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(26px, -20px, 0); }
-}
+.orb-1 { width: 480px; height: 480px; top: -130px; left: -110px; }
+.orb-2 { width: 400px; height: 400px; bottom: -150px; right: -90px; }
+.orb-3 { width: 320px; height: 320px; top: 42%; left: 58%; }
 
 /* 主题切换按钮 */
 .theme-toggle {
@@ -127,31 +121,13 @@ body {
 [data-theme="dark"] .icon-sun { display: block; }
 [data-theme="dark"] .icon-moon { display: none; }
 
-/* 头部标题玻璃面板 */
+/* 头部标题（保持原简约风格，直接置于背景上） */
 .header-container {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 640px;
-    margin: 0 auto 56px;
-    padding: 44px 48px 40px;
     text-align: center;
-    border-radius: 28px;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 20px 50px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.header-container::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 28px;
-    background: linear-gradient(180deg, var(--glass-highlight), transparent 42%);
-    pointer-events: none;
+    margin-bottom: 56px;
 }
 
 .main-title {
@@ -261,8 +237,6 @@ body {
 @media (max-width: 768px) {
     body { padding-top: 20vh; }
 
-    .header-container { max-width: 560px; padding: 32px 28px 30px; }
-
     .main-title { font-size: 2.5rem; }
     .sub-title { font-size: 1rem; letter-spacing: 2px; }
 
@@ -275,8 +249,6 @@ body {
 
 @media (max-width: 480px) {
     body { padding-top: 22vh; }
-
-    .header-container { max-width: 460px; padding: 26px 20px 24px; border-radius: 22px; }
 
     .main-title { font-size: 2rem; }
     .sub-title { font-size: 0.9rem; letter-spacing: 1px; }
