@@ -33,26 +33,7 @@ function initPageAnimation() {
     }, 100);
 }
 
-// 初始化搜索框动画（与搜索结果页一致）
-function initSearchBoxAnimation() {
-    const searchInput = document.getElementById('searchInput');
-    if (!searchInput) return;
-
-    searchInput.addEventListener('focus', function() {
-        this.style.transform = 'translateY(-2px)';
-        this.setAttribute('data-placeholder', this.getAttribute('placeholder'));
-        this.setAttribute('placeholder', '');
-    });
-
-    searchInput.addEventListener('blur', function() {
-        this.style.transform = 'translateY(0)';
-        if (this.value === '') {
-            this.setAttribute('placeholder', this.getAttribute('data-placeholder') || '输入汉字/词语，回车查询');
-        }
-    });
-}
-
 document.addEventListener('DOMContentLoaded', function() {
     initPageAnimation();
-    initSearchBoxAnimation();
+    initSearchBoxAnimation(document.getElementById('searchInput'));
 });

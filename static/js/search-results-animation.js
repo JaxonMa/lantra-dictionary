@@ -67,27 +67,6 @@ function initPageAnimation() {
     }, 100);
 }
 
-// 初始化搜索框动画
-function initSearchBoxAnimation() {
-    const searchInput = document.getElementById('searchInput');
-    if (!searchInput) return;
-    
-    // 搜索框获得焦点时清空placeholder
-    searchInput.addEventListener('focus', function() {
-        this.style.transform = 'translateY(-2px)';
-        this.setAttribute('data-placeholder', this.getAttribute('placeholder'));
-        this.setAttribute('placeholder', '');
-    });
-    
-    // 搜索框失去焦点时恢复placeholder
-    searchInput.addEventListener('blur', function() {
-        this.style.transform = 'translateY(0)';
-        if (this.value === '') {
-            this.setAttribute('placeholder', this.getAttribute('data-placeholder') || '输入汉字/单词，回车查询');
-        }
-    });
-}
-
 // 返回顶部按钮动画
 function initBackToTopAnimation() {
     const backToTopBtn = document.getElementById('backToTop');
@@ -145,6 +124,6 @@ window.animateSearchResults = animateSearchResults;
 // 页面加载时初始化所有动画
 document.addEventListener('DOMContentLoaded', function() {
     initPageAnimation();
-    initSearchBoxAnimation();
+    initSearchBoxAnimation(document.getElementById('searchInput'));
     initBackToTopAnimation();
 });

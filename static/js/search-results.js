@@ -84,39 +84,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (query) {
             await lookup(query);
         } else {
-            showSearchHint('请输入需要查询的汉字或词语');
+            showSearchHint(searchInput, '请输入需要查询的汉字或词语');
         }
-    }
-
-    // 在搜索框下方弹出提示气泡，短暂展示后自动消失
-    let hintTimer = null;
-    let hintHideTimer = null;
-    function showSearchHint(message) {
-        const wrapper = searchInput.closest('.search-input-wrapper');
-        if (!wrapper) return;
-
-        clearTimeout(hintTimer);
-        clearTimeout(hintHideTimer);
-
-        let bubble = wrapper.querySelector('.search-hint-bubble');
-        if (!bubble) {
-            bubble = document.createElement('div');
-            bubble.className = 'search-hint-bubble';
-            wrapper.appendChild(bubble);
-        }
-
-        // 重置动画状态
-        bubble.classList.remove('hint-leaving');
-        void bubble.offsetWidth;
-        bubble.textContent = message;
-
-        // 展示约 2 秒后淡出
-        hintTimer = setTimeout(() => {
-            bubble.classList.add('hint-leaving');
-            hintHideTimer = setTimeout(() => {
-                bubble.remove();
-            }, 300);
-        }, 2000);
     }
 
     // 搜索框事件监听
