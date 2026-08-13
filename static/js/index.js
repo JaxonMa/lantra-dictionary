@@ -1,9 +1,11 @@
-// index.js - 首页搜索业务逻辑
-document.addEventListener('DOMContentLoaded', function() {
+// index.js - Home page search business logic
+
+document.addEventListener('DOMContentLoaded', () => {
     const searchBox = document.getElementById('searchInput');
     const searchButton = document.getElementById('searchButton');
     if (!searchBox) return;
 
+    // Store the query in sessionStorage and open the results page.
     function performSearch() {
         const query = searchBox.value.trim();
         if (query) {
@@ -14,16 +16,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // 回车触发搜索
-    searchBox.addEventListener('keydown', function(event) {
+    searchBox.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') {
             performSearch();
         }
     });
 
     if (searchButton) {
-        searchButton.addEventListener('click', function() {
-            performSearch();
-        });
+        searchButton.addEventListener('click', performSearch);
     }
 });

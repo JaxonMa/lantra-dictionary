@@ -1,25 +1,23 @@
-// search-results.js - 蓝雀词典搜索结果页面业务逻辑
+// search-results.js - Search results page business logic
 
-// 初始化页面
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchInput');
     const searchButton = document.getElementById('searchButton');
     const characterContainer = document.getElementById('characterContainer');
     const definitionContainer = document.getElementById('definitionContainer');
 
-    // 保存原始placeholder
-    const originalPlaceholder = searchInput.getAttribute('placeholder') || '输入汉字/单词，回车查询';
+    const originalPlaceholder = searchInput.getAttribute('placeholder') || '输入汉字/词语，回车查询';
 
-    const query = (sessionStorage.getItem('query') || '').trim();
-    if (query) {
-        lookup(query);
+    // Restore the last query (stored in sessionStorage) so a refresh keeps the result.
+    const initialQuery = (sessionStorage.getItem('query') || '').trim();
+    if (initialQuery) {
+        lookup(initialQuery);
     } else {
-        // 没有查询词时返回首页
         window.location.href = '/';
         return;
     }
 
-    // 向后端API发送请求进行查询的函数
+    // Fetch the lookup API and render the matching result.
     async function lookup(query) {
         const normalizedQuery = (query || '').trim();
         if (!normalizedQuery) {
@@ -27,54 +25,38 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        // 保存查询词，支持刷新后恢复结果
         sessionStorage.setItem('query', normalizedQuery);
-
-        // 显示加载状态
         showLoadingState();
 
         try {
-            // 向后端发送GET请求
-            fetch(`/lookup/${encodeURIComponent(normalizedQuery)}`, {
+            const response = await fetch(`/lookup/${encodeURIComponent(normalizedQuery)}`, {
                 method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            })
+                headers: { 'Content-Type': 'application/json' },
+            });
+            if (!response.ok) {
+                throw new Error(`请求失败: ${response.status}`);
+            }
 
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`请求失败: ${response.status}`);
-                }
-                return response.json();
-            })
-            
-            .then(data => {
-                // 根据返回的数据类型显示结果
-                if (data.char) {
-                    // 单字数据
-                    displayCharacterResult(data);
-                } else if (data.word) {
-                    // 词语数据
-                    displayWordResult(data);
-                } else if (data.error) {
-                    // 返回错误信息
-                    displayNoResult(normalizedQuery, data.error);
-                } else {
-                    // 未知数据格式
-                    displayNoResult(normalizedQuery, '返回数据格式不正确');
-                }
+            const data = await response.json();
 
-                if (typeof window.animateSearchResults === 'function') {
-                    window.animateSearchResults();
-                }
-            })
+            if (data.char) {
+                displayCharacterResult(data);
+            } else if (data.word) {
+                displayWordResult(data);
+            } else if (data.error) {
+                displayNoResult(normalizedQuery, data.error);
+            } else {
+                displayNoResult(normalizedQuery, '返回数据格式不正确');
+            }
+
+            if (typeof window.animateSearchResults === 'function') {
+                window.animateSearchResults();
+            }
         } catch (error) {
-            console.error('搜索请求失败:', error);
+            console.error('Search request failed:', error);
             displayNoResult(normalizedQuery, `请求失败: ${error.message}`);
         }
 
-        // 搜索完成后清空搜索框，恢复placeholder，并失焦
         clearSearchInput();
         searchInput.blur();
     }
@@ -88,41 +70,66 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // 搜索框事件监听
-    searchInput.addEventListener('keydown', async function(event) {
+    searchInput.addEventListener('keydown', async (event) => {
         if (event.key === 'Enter') {
             await handleSearchSubmit();
         }
     });
 
     if (searchButton) {
-        searchButton.addEventListener('click', async function() {
+        searchButton.addEventListener('click', async () => {
             await handleSearchSubmit();
         });
     }
 
-    // 清空搜索框并恢复placeholder
+    // Empty the input and restore the original placeholder after a search.
     function clearSearchInput() {
         searchInput.value = '';
         searchInput.setAttribute('placeholder', originalPlaceholder);
     }
 
-    // 显示加载状态
-    function showLoadingState() {
-        // 清空示字框
-        characterContainer.innerHTML = '';
-
-        // 清空释义
-        definitionContainer.innerHTML = '';
-
-        // 创建加载中卡片
-        const loadingCard = document.createElement('div');
-        loadingCard.className = 'definition-card';
+    // Build a glass card with a section title.
+    function createDefinitionCard(title) {
+        const card = document.createElement('div');
+        card.className = 'definition-card';
 
         const cardTitle = document.createElement('h2');
         cardTitle.className = 'card-title';
-        cardTitle.textContent = '搜索中...';
-        loadingCard.appendChild(cardTitle);
+        cardTitle.textContent = title;
+        card.appendChild(cardTitle);
+
+        return card;
+    }
+
+    // Build the pinyin pill plus the big character square for one character.
+    function buildCharacterBox(char, pinyin) {
+        const characterBox = document.createElement('div');
+        characterBox.className = 'character-box';
+
+        const pinyinBox = document.createElement('div');
+        pinyinBox.className = 'pinyin-box';
+        pinyinBox.textContent = pinyin || '';
+
+        const characterSquare = document.createElement('div');
+        characterSquare.className = 'character-square';
+
+        const characterElement = document.createElement('div');
+        characterElement.className = 'character';
+        characterElement.textContent = char;
+
+        characterSquare.appendChild(characterElement);
+        characterBox.appendChild(pinyinBox);
+        characterBox.appendChild(characterSquare);
+
+        return characterBox;
+    }
+
+    // Show a "searching" card while the request is in flight.
+    function showLoadingState() {
+        characterContainer.innerHTML = '';
+        definitionContainer.innerHTML = '';
+
+        const loadingCard = createDefinitionCard('搜索中...');
 
         const loadingText = document.createElement('div');
         loadingText.className = 'no-data';
@@ -132,31 +139,16 @@ document.addEventListener('DOMContentLoaded', function() {
         definitionContainer.appendChild(loadingCard);
     }
 
-    // 显示单字搜索结果
+    // Render a single-character result: character display, definitions and related characters.
     function displayCharacterResult(data) {
-        // 清空并重新生成示字框
         characterContainer.innerHTML = '';
 
-        const characterBox = document.createElement('div');
-        characterBox.className = 'character-box';
+        const characterBox = buildCharacterBox(
+            data.char,
+            Array.isArray(data.pinyin) ? data.pinyin.join(' / ') : data.pinyin
+        );
 
-        // 拼音框
-        const pinyinBox = document.createElement('div');
-        pinyinBox.className = 'pinyin-box';
-        pinyinBox.textContent = Array.isArray(data.pinyin) ? data.pinyin.join(' / ') : data.pinyin;
-
-        const characterSquare = document.createElement('div');
-        characterSquare.className = 'character-square';
-
-        const characterElement = document.createElement('div');
-        characterElement.className = 'character';
-        characterElement.textContent = data.char;
-
-        characterSquare.appendChild(characterElement);
-        characterBox.appendChild(pinyinBox);
-        characterBox.appendChild(characterSquare);
-
-        // 添加部首信息
+        // Append the radical info pill below the character square.
         if (data.radicals) {
             const detailsContainer = document.createElement('div');
             detailsContainer.className = 'character-details-container';
@@ -171,72 +163,53 @@ document.addEventListener('DOMContentLoaded', function() {
 
         characterContainer.appendChild(characterBox);
 
-        // 清空并重新生成释义
         definitionContainer.innerHTML = '';
 
-        // 创建释义卡片
-        const definitionCard = document.createElement('div');
-        definitionCard.className = 'definition-card';
+        const definitionCard = createDefinitionCard(`释义 - ${data.char}`);
 
-        const cardTitle = document.createElement('h2');
-        cardTitle.className = 'card-title';
-        cardTitle.textContent = `释义 - ${data.char}`;
-        definitionCard.appendChild(cardTitle);
+        // One entry per pronunciation, each with its own explanation list.
+        data.pronunciations?.forEach((pronunciation) => {
+            const pronunciationItem = document.createElement('div');
+            pronunciationItem.className = 'pronunciation-item';
 
-        // 显示每个发音的释义
-        if (data.pronunciations && data.pronunciations.length > 0) {
-            data.pronunciations.forEach(pronunciation => {
-                const pronunciationItem = document.createElement('div');
-                pronunciationItem.className = 'pronunciation-item';
+            const pinyinElement = document.createElement('div');
+            pinyinElement.className = 'pronunciation-pinyin';
+            pinyinElement.textContent = `拼音：${pronunciation.pinyin}`;
+            pronunciationItem.appendChild(pinyinElement);
 
-                const pinyinElement = document.createElement('div');
-                pinyinElement.className = 'pronunciation-pinyin';
-                pinyinElement.textContent = `拼音：${pronunciation.pinyin}`;
-                pronunciationItem.appendChild(pinyinElement);
+            if (pronunciation.explanation && pronunciation.explanation.length > 0) {
+                const explanationList = document.createElement('ul');
+                explanationList.className = 'explanation-list';
 
-                if (pronunciation.explanation && pronunciation.explanation.length > 0) {
-                    const explanationList = document.createElement('ul');
-                    explanationList.className = 'explanation-list';
+                pronunciation.explanation.forEach((explanation) => {
+                    const item = document.createElement('li');
+                    item.textContent = explanation;
+                    explanationList.appendChild(item);
+                });
 
-                    pronunciation.explanation.forEach(exp => {
-                        const expItem = document.createElement('li');
-                        expItem.textContent = exp;
-                        explanationList.appendChild(expItem);
-                    });
+                pronunciationItem.appendChild(explanationList);
+            }
 
-                    pronunciationItem.appendChild(explanationList);
-                }
+            definitionCard.appendChild(pronunciationItem);
+        });
 
-                definitionCard.appendChild(pronunciationItem);
-            });
-        }
-
-        // 将释义卡片添加到容器
         definitionContainer.appendChild(definitionCard);
 
-        // 显示相关字词
+        // Related characters are clickable tags that trigger a new lookup.
+        const relatedWordsCard = createDefinitionCard('相关字词');
+
         if (data.related_char && data.related_char.length > 0) {
-            const relatedWordsCard = document.createElement('div');
-            relatedWordsCard.className = 'definition-card';
-
-            const relatedTitle = document.createElement('h2');
-            relatedTitle.className = 'card-title';
-            relatedTitle.textContent = '相关字词';
-            relatedWordsCard.appendChild(relatedTitle);
-
             const relatedWords = document.createElement('div');
             relatedWords.className = 'related-words';
 
-            data.related_char.forEach(char => {
+            data.related_char.forEach((char) => {
                 const wordTag = document.createElement('div');
                 wordTag.className = 'word-tag';
                 wordTag.textContent = char;
 
-                // 点击相关字词进行搜索
-                wordTag.addEventListener('click', async function() {
+                wordTag.addEventListener('click', async () => {
                     searchInput.value = char;
                     searchInput.focus();
-
                     await lookup(char);
                 });
 
@@ -244,71 +217,31 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             relatedWordsCard.appendChild(relatedWords);
-            definitionContainer.appendChild(relatedWordsCard);
         } else {
-            // 如果没有相关字词，添加一个占位符
-            const relatedWordsCard = document.createElement('div');
-            relatedWordsCard.className = 'definition-card';
-
-            const relatedTitle = document.createElement('h2');
-            relatedTitle.className = 'card-title';
-            relatedTitle.textContent = '相关字词';
-            relatedWordsCard.appendChild(relatedTitle);
-
             const noData = document.createElement('div');
             noData.className = 'no-data';
             noData.textContent = '暂无相关字词';
             relatedWordsCard.appendChild(noData);
-
-            definitionContainer.appendChild(relatedWordsCard);
         }
+
+        definitionContainer.appendChild(relatedWordsCard);
     }
 
-    // 显示词语搜索结果
+    // Render a multi-character word result: one square per character, then the definitions.
     function displayWordResult(data) {
-        // 清空并重新生成示字框
         characterContainer.innerHTML = '';
 
-        // 将词语拆分为单个字符显示
         const chars = data.word.split('');
         const pinyins = data.pinyin ? data.pinyin.split(' ') : [];
 
         chars.forEach((char, index) => {
-            const characterBox = document.createElement('div');
-            characterBox.className = 'character-box';
-
-            // 拼音框
-            const pinyinBox = document.createElement('div');
-            pinyinBox.className = 'pinyin-box';
-            pinyinBox.textContent = pinyins[index] || '';
-
-            const characterSquare = document.createElement('div');
-            characterSquare.className = 'character-square';
-
-            const characterElement = document.createElement('div');
-            characterElement.className = 'character';
-            characterElement.textContent = char;
-
-            characterSquare.appendChild(characterElement);
-            characterBox.appendChild(pinyinBox);
-            characterBox.appendChild(characterSquare);
-
-            characterContainer.appendChild(characterBox);
+            characterContainer.appendChild(buildCharacterBox(char, pinyins[index]));
         });
 
-        // 清空并重新生成释义
         definitionContainer.innerHTML = '';
 
-        // 创建释义卡片
-        const definitionCard = document.createElement('div');
-        definitionCard.className = 'definition-card';
+        const definitionCard = createDefinitionCard(`释义 - ${data.word}`);
 
-        const cardTitle = document.createElement('h2');
-        cardTitle.className = 'card-title';
-        cardTitle.textContent = `释义 - ${data.word}`;
-        definitionCard.appendChild(cardTitle);
-
-        // 拼音
         if (data.pinyin) {
             const pinyinItem = document.createElement('div');
             pinyinItem.className = 'definition-item';
@@ -326,7 +259,6 @@ document.addEventListener('DOMContentLoaded', function() {
             definitionCard.appendChild(pinyinItem);
         }
 
-        // 解释
         if (data.explanation) {
             const explanationItem = document.createElement('div');
             explanationItem.className = 'definition-item';
@@ -347,26 +279,17 @@ document.addEventListener('DOMContentLoaded', function() {
         definitionContainer.appendChild(definitionCard);
     }
 
-    // 显示无结果状态
+    // Show a "not found" card, optionally with the server error message.
     function displayNoResult(query, errorMessage = '') {
-        // 清空示字框
         characterContainer.innerHTML = '';
-
-        // 清空释义
         definitionContainer.innerHTML = '';
 
-        // 创建无结果卡片
-        const noResultCard = document.createElement('div');
-        noResultCard.className = 'definition-card';
-
-        const cardTitle = document.createElement('h2');
-        cardTitle.className = 'card-title';
-        cardTitle.textContent = '搜索结果';
-        noResultCard.appendChild(cardTitle);
+        const noResultCard = createDefinitionCard('搜索结果');
 
         const noResultText = document.createElement('div');
         noResultText.className = 'no-data';
         noResultText.textContent = `未找到 "${query}" 的释义`;
+        noResultCard.appendChild(noResultText);
 
         if (errorMessage) {
             const errorText = document.createElement('div');
@@ -374,37 +297,9 @@ document.addEventListener('DOMContentLoaded', function() {
             errorText.style.fontSize = '0.9rem';
             errorText.style.color = '#888';
             errorText.textContent = `错误信息: ${errorMessage}`;
-            noResultCard.appendChild(noResultText);
             noResultCard.appendChild(errorText);
-        } else {
-            noResultCard.appendChild(noResultText);
         }
 
         definitionContainer.appendChild(noResultCard);
-    }
-
-    // 显示初始空状态
-    function displayEmptyState() {
-        // 清空示字框
-        characterContainer.innerHTML = '';
-
-        // 清空释义
-        definitionContainer.innerHTML = '';
-
-        // 创建空状态卡片
-        const emptyCard = document.createElement('div');
-        emptyCard.className = 'definition-card';
-
-        const cardTitle = document.createElement('h2');
-        cardTitle.className = 'card-title';
-        cardTitle.textContent = '蓝雀词典';
-        emptyCard.appendChild(cardTitle);
-
-        const emptyText = document.createElement('div');
-        emptyText.className = 'no-data';
-        emptyText.textContent = '请输入汉字或词语进行查询';
-        emptyCard.appendChild(emptyText);
-
-        definitionContainer.appendChild(emptyCard);
     }
 });
