@@ -1,4 +1,4 @@
-/* search-results.css - 蓝雀词典搜索结果页样式（蓝白配色 + Liquid Glass 玻璃拟态） */
+/* search-results.css - Search results page styles (blue-white palette + liquid glass) */
 
 body {
     background: var(--bg-grad), var(--bg-base);
@@ -11,14 +11,14 @@ body {
     transition: background 0.35s ease;
 }
 
-/* 主题切换按钮（header 内、搜索框右侧） */
+/* Theme toggle: inside the header, to the right of the search box */
 .theme-toggle {
     flex-shrink: 0;
     width: 38px;
     height: 38px;
 }
 
-/* 吸顶玻璃头部（单行：品牌在左，搜索框在右） */
+/* Sticky glass header (single row: brand on the left, search box on the right) */
 .header {
     position: sticky;
     top: 0;
@@ -149,7 +149,7 @@ body {
 .search-button:hover { opacity: 1; }
 .search-button:active { transform: translateY(-50%) scale(0.95); }
 
-/* 示字框区域 */
+/* Character display area */
 .character-display-section {
     min-height: 33vh;
     display: flex;
@@ -240,7 +240,7 @@ body {
     transition: color 0.3s ease;
 }
 
-/* 释义卡片区域 */
+/* Definition cards area */
 .definition-section {
     flex: 1;
     padding: 40px 20px 60px;
@@ -351,7 +351,7 @@ body {
     padding: 20px;
 }
 
-/* 返回顶部按钮 */
+/* Back-to-top button */
 .back-to-top {
     position: fixed;
     bottom: 30px;
@@ -401,7 +401,7 @@ body {
     border-bottom: 15px solid var(--blue-deep);
 }
 
-/* 响应式设计 */
+/* Responsive design */
 @media (max-width: 768px) {
     .header {
         padding: 8px 0;

@@ -1,4 +1,4 @@
-/* index.css - 蓝雀词典首页样式（蓝白配色 + Liquid Glass 玻璃拟态） */
+/* index.css - Home page styles (blue-white palette + liquid glass) */
 
 body {
     background: var(--bg-grad), var(--bg-base);
@@ -11,7 +11,7 @@ body {
     transition: background 0.35s ease;
 }
 
-/* 主题切换按钮：首页固定于右上角 */
+/* Theme toggle: fixed at the top-right corner on the home page */
 .theme-toggle {
     position: fixed;
     top: 22px;
@@ -21,7 +21,7 @@ body {
     height: 44px;
 }
 
-/* 头部标题（保持原简约风格，直接置于背景上） */
+/* Page title, kept plain on the background as in the original design */
 .header-container {
     position: relative;
     z-index: 1;
@@ -48,7 +48,7 @@ body {
     transition: color 0.3s ease;
 }
 
-/* 搜索区域 */
+/* Search area */
 .search-container {
     position: relative;
     z-index: 1;
@@ -133,7 +133,7 @@ body {
 .search-button:hover { opacity: 1; }
 .search-button:active { opacity: 0.7; }
 
-/* 响应式设计 */
+/* Responsive design */
 @media (max-width: 768px) {
     body { padding-top: 20vh; }
 

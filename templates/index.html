@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>蓝雀词典 - Lantra Dictionary</title>
     <script>
-        // 主题引导脚本：在渲染前根据本地存储或系统偏好设置主题，防止闪烁
+        // Bootstrap the theme before render: read the stored choice or follow the system preference.
         (function () {
             var stored = null;
             try { stored = localStorage.getItem('lantra-theme'); } catch (e) {}
@@ -21,14 +21,14 @@
     <script src="../static/js/index.js"></script>
 </head>
 <body>
-    <!-- 装饰性背景光斑（为玻璃效果提供折射源） -->
+    <!-- Decorative background orbs (the refraction source behind the glass) -->
     <div class="bg" aria-hidden="true">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
     </div>
 
-    <!-- 主题切换按钮 -->
+    <!-- Theme toggle button -->
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
