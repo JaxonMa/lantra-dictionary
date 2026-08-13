@@ -1,54 +1,82 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 主题引导脚本：在渲染前根据本地存储或系统偏好设置主题，防止闪烁
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('lantra-theme'); } catch (e) {}
+            var theme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="stylesheet" href="../static/css/search-results.css">
+    <script src="../static/js/theme.js"></script>
     <script src="../static/js/search-results-animation.js"></script>
     <script src="../static/js/search-results.js"></script>
     <title>蓝雀词典 - 搜索结果</title>
 </head>
 <body>
-    <!-- 装饰性背景元素 -->
-    <div class="decoration"></div>
-    <div class="decoration"></div>
-
-    <!-- 顶部区域容器 - 包含搜索栏和示字框区域 -->
-    <div class="top-section" id="topSection">
-        <!-- 顶部搜索区域 -->
-        <header class="header">
-            <div class="header-content">
-                <a href="/" class="logo">蓝雀词典</a>
-                <p class="sub-title">LANTRA DICTIONARY</p>
-                <div class="search-container">
-                    <label for="searchInput" class="search-input-wrapper">
-                        <input type="text" class="search-box" id="searchInput" value="" placeholder="输入汉字/词语，回车查询">
-                        <button type="button" class="search-button" id="searchButton" aria-label="搜索">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="11" cy="11" r="6.5"></circle>
-                                <line x1="16" y1="16" x2="21" y2="21"></line>
-                            </svg>
-                        </button>
-                    </label>
-                </div>
-            </div>
-        </header>
-        
-        <!-- 上1/3部分 - 示字框区域 -->
-        <section class="character-display-section">
-            <div class="character-container" id="characterContainer">
-                <!-- 示字框将通过JavaScript动态生成 -->
-            </div>
-        </section>
+    <!-- 装饰性背景光斑（为玻璃效果提供折射源） -->
+    <div class="bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
-    
-    <!-- 下2/3部分 - 释义卡片区域 -->
+
+    <!-- 主题切换按钮 -->
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.9" y1="4.9" x2="6.3" y2="6.3"></line>
+            <line x1="17.7" y1="17.7" x2="19.1" y2="19.1"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.9" y1="19.1" x2="6.3" y2="17.7"></line>
+            <line x1="17.7" y1="6.3" x2="19.1" y2="4.9"></line>
+        </svg>
+    </button>
+
+    <!-- 吸顶玻璃头部区域 - 包含 Logo、副标题与搜索栏 -->
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">蓝雀词典</a>
+            <p class="sub-title">LANTRA DICTIONARY</p>
+            <div class="search-container">
+                <label for="searchInput" class="search-input-wrapper">
+                    <input type="text" class="search-box" id="searchInput" value="" placeholder="输入汉字/词语，回车查询">
+                    <button type="button" class="search-button" id="searchButton" aria-label="搜索">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <line x1="16" y1="16" x2="21" y2="21"></line>
+                        </svg>
+                    </button>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- 示字框区域 -->
+    <section class="character-display-section" id="topSection">
+        <div class="character-container" id="characterContainer">
+            <!-- 示字框将通过JavaScript动态生成 -->
+        </div>
+    </section>
+
+    <!-- 释义卡片区域 -->
     <section class="definition-section">
         <div class="definition-container" id="definitionContainer">
             <!-- 释义内容将通过JavaScript动态生成 -->
         </div>
     </section>
-    
+
     <!-- 返回顶部按钮 -->
     <div class="back-to-top" id="backToTop">
         <div class="arrow-up"></div>
